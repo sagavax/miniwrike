@@ -205,30 +205,6 @@ session_start();
        
       <!-- project_task_details_dashboard -->
 
-      		 <div class="task_documents">
-      		 	<div class="upload_file">
-      		 	<input type="file"><button type="button" class="button"><i class="material-icons">attach_file</i></button></div>
-      		 	</div>
-      		 	<div class="uploaded_files">
-      		 		<?php 
-      		 			$get_uploaded_files = "SELECT * from project_task_documents WHERE task_id = $task_id";
-      		 			$result = mysqli_query($db, $get_uploaded_files) or die("MySQL ERROR: " . mysqli_error($db));
-						$num_rows = mysqli_num_rows($result);
-						while ($row = mysqli_fetch_array($result)) {
-							$id = $row['id'];
-
-							$file_name = $row['file_name'];
-							$description = $row['description'];
-							$file_size = $row['file_size'];
-							$file_extension = $row['file_extension'];
-							$uploaded_at = $row['uploaded_at'];
-
-						}
-      		 		?>		
-      		 	</div>	
-      		</div> 	
-      		
-
 			<div class="project_task_timelines">
 				<h3>Task history/timeline:</h3>
 
