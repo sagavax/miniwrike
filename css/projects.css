@@ -87,8 +87,11 @@
     height: 450px;
 }
 
-#create_new_project {}
-
+#create_new_project select {
+    padding: 6px;
+    margin-bottom: 10px;
+    width: 100%;
+}
 
 .project .project_priority {
     width: 80%;
