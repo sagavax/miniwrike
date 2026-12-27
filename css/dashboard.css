@@ -90,8 +90,8 @@
     height: 50px;
     width: 100%;
     transition: height 0.5s;
-    background: #099cdb;
-    border: 1px #099cdb solid;
+   background: #3f8abf;
+    border: 1px #3f8abf solid;
 }
 
 .tile button {

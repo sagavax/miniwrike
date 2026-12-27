@@ -22,9 +22,8 @@
 <body>
 	<div id="main">
 				<?php
-				$project_id = $_SESSION['project_id'];
-				$user_id = $_SESSION['user_id'];
-				echo "<script>sessionStorage.setItem('project_id',$project_id)</script>";
+					$project_id = $_SESSION['project_id'];
+					$user_id = $_SESSION['user_id'];
 				?>
 			<!-- header -->
 				<?php include "include/header.php";?>
@@ -36,39 +35,34 @@
         <div class="middle">
             <div id="project_contacs_wrap">
             	<div class="manage_contacts"><button type="button" class="blue-badge" name="sort_ascending" title='Sort ascending'><i class="fas fa-sort-up"></i></button><button type="button" class="blue-badge" name="sort_descending" title='Sort descending'><i class="fas fa-sort-down"></i></button><button name="add_contact" type="button" class="blue-badge"><i class="fa fa-plus"></i> Add contact</button></div> <!--pridaj novy kontakt -->
-            	<div id="sort_contacts"></div> <!-- filtrovanie, zobrazenie kontaktov -->
+            	<div id="sort_contacts_messagex_box"></div> <!-- filtrovanie, zobrazenie kontaktov -->
             	<div class="project_contacts">
-										<?php
-										//$get_assigned_people = "SELECT a.user_id, a.full_name, a.login, a.email, a.phone, a.type_of_user,a.pref_technology,c.tech_id,c.technology_description, b.project_id from project_users a, project_assigned_people b, project_technologies c where a.user_id=b.user_id and c.tech_id=b.project_technology and b.project_id=$project_id";
-
-										
-										$get_assigned_people = "SELECT * 
-                        FROM project_assigned_people a
-                        JOIN project_users b ON a.user_id = b.user_id
-                        WHERE a.project_id = $project_id";
+					<?php
+									
+						$get_assigned_people = "SELECT * 
+						FROM project_assigned_people a
+						JOIN project_users b ON a.user_id = b.user_id
+						WHERE a.project_id = $project_id";
 
 
-										//echo $get_assigned_people;
+					//echo $get_assigned_people;
 
-										$result = mysqli_query($db, $get_assigned_people) or die("MySQLi ERROR: " . mysqli_error($db));
-										while ($row = mysqli_fetch_array($result)) {
+					$result = mysqli_query($db, $get_assigned_people) or die("MySQLi ERROR: " . mysqli_error($db));
+					while ($row = mysqli_fetch_array($result)) {
 
-											$full_name = $row['full_name'];
-											$id =$row['user_id'];
+						$full_name = $row['full_name'];
+						$id =$row['user_id'];
 
-											echo "<div class='contact' contact-id='$id'><div class='full_name'>$full_name</div>
-										   <div class='contact_button_group'><button type='button' name='view_contact' class='blue-badge' title='View details'><i class='fa fa-eye'></i></button>
-										    <button type='button' name='edit_contact' class='blue-badge' title='Edit details'><i class='fa fa-edit'></i></button>
-										    <button type='button' name='send_message' class='blue-badge' title='Send Email'><i class='fa fa-envelope'></i></button>
-										    <button type='button' name='remove_contant' class='blue-badge' title='Delete Contact'><i class='fa fa-times'></i></button>
-										    </div>
-										  </div>";
-
-											//echo "<td>" . $row['full_name'] . " ( " . $row['technology_descr'] . " )</td><td>" . $row['login'] . "</td><td><i class='fa fa-envelope'></i> " . $row['email'] . "</td><td><i class='fa fa-phone'></i> " . $row['phone'] . "</td><td>" . $row['type_of_user'] . "</td><td style='width:120px'><ul><li><form action='project_contacts.php' method='post'><button name='view_contact' class='blue-badge' title='View details'><i class='fa fa-eye'></i></button></form></li><li><form action='project_contacts.php' method='post'><button name='edit_contact' class='blue-badge' title='Edit details'><i class='fa fa-edit'></i></button></form></li><li><form action='project_contacts.php' method='post'><input type='hidden' name='receiver_id' value='" . $row['user_id'] . "'><button name='send_message' class='blue-badge' title='Send message'><i class='fa fa-envelope-o'></i></button></form></li><li><form action='project_contacts.php' method='post'><button name='remove_contact' class='blue-badge' title='Remove contact'><i class='fa fa-times'></i></button></form></li></ul></td></tr>";
-
-										}
-										?>
-                      	</div><!--project_contacts -->
+						echo "<div class='contact' contact-id='$id'><div class='full_name'>$full_name</div>
+							<div class='contact_button_group'><button type='button' name='view_contact' class='blue-badge' title='View details'><i class='fa fa-eye'></i></button>
+							<button type='button' name='edit_contact' class='blue-badge' title='Edit details'><i class='fa fa-edit'></i></button>
+							<button type='button' name='send_message' class='blue-badge' title='Send Email'><i class='fa fa-envelope'></i></button>
+							<button type='button' name='remove_contant' class='blue-badge' title='Delete Contact'><i class='fa fa-times'></i></button>
+							</div>
+						</div>";
+					}
+					?>
+                 </div><!--project_contacts -->
               </div><!-- contants wrap-->
             </div><!-- div middle -->
 

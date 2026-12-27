@@ -97,6 +97,10 @@ input[type="file"] {
     background: white;
 }
 
+input:focus, textarea:focus{
+    background: #dbecf8;
+}
+
 textarea {
     min-height: 100px;
     margin-bottom: 5px;

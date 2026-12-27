@@ -53,7 +53,8 @@
     <script src="../js/admin_dashboard.js?<?php echo time(); ?>" defer></script>
     <script src="../js/timer.js" defer></script>
     <!--<script defer src="../js/app_event_tracker.js?<?php echo time() ?>"></script> -->
-    <link rel="icon" type="image/png" sizes="32x32" href="../padlock.png">
+    <link rel='shortcut icon' href='../project.ico'>
+
   </head>
 
   <body>

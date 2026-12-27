@@ -1,17 +1,34 @@
 const manage_contacts = document.querySelector(".manage_contacts");
+const sort_contacts_messagex_box = document.querySelector("#sort_contacts_messagex_box");
+const modal_add_new_contact = document.querySelector("#add_contact_dialog");
+
+/* modal_add_new_contact.addEventListener("click", (event)=>{
+  if(event.target.tagName==="BUTTON"){
+    if(event.target.name==="add_contact"){
+      createNewContact();
+    } 
+    
+    if 
+      (event.target.name="close_modal") {
+        document.querySelector("#add_new_contact").close();
+      }
+    }
+}); */
 
 manage_contacts.addEventListener("click", function(event) {
   if (event.target.tagName === "BUTTON") {
     if (event.target.name === "sort_ascending") {
       sortAscending();
+      sort_contacts_messagex_box.textContent = "Sorted ascedting";
     } 
 
     if (event.target.name === "sort_descending") {
       sortDescending();
+      sort_contacts_messagex_box.textContent = "Sprted descedting";
     }
 
     if (event.target.name === "add_contact") {
-      addNewContact();
+       document.getElementById("add_contact_dialog").showModal();     
     }
   }
 });
@@ -90,7 +107,7 @@ function handleButtonClick(buttonName) {
 
 
 function addNewContact(){
-  document.getElementById("add_contact_dialog").showModal();
+  
 }
 
 
