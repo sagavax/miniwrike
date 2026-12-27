@@ -1,7 +1,7 @@
-<?php include "include/dbconnect.php";
+<?php
+session_start();
 
-$status = $_POST['status'];
-$task_id = $_POST['task_id'];
+include "include/dbconnect.php";
+include "include/task_change.php";
 
-$update_status = "UPDATE project_tasks SET task_status='$status' WHERE task_id=$task_id";
-$result = mysqli_query($db, $update_status) or die("MySQL ERROR: " . mysqli_error());
+ChangeTaskField('status', $_POST['status'] ?? '');

@@ -19,7 +19,7 @@
 
 
 #task_priority_popup, #task_status_popup {
-    position: absolute;
+    position: fixed;
     width:250px;
     display: flex;
     box-sizing: border-box;

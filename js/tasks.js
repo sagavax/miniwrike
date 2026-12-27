@@ -89,28 +89,88 @@ tasks_mass_action.addEventListener('change', function(event) {
 
 
 
+let popup_task = null; //task row the open popup belongs to
+
+function HideTaskPopups(){
+    task_status_popup.style.display = "none";
+    task_priority_popup.style.display = "none";
+}
+
+//show popup centered on the click, but always inside the window
+function ShowTaskPopup(popup, ev){
+    const margin = 10;
+    HideTaskPopups();
+    popup_task = ev.target.closest(".task");
+    popup.style.display = "flex";
+
+    const maxLeft = document.documentElement.clientWidth - popup.offsetWidth - margin;
+    const maxTop = document.documentElement.clientHeight - popup.offsetHeight - margin;
+    const left = ev.clientX - popup.offsetWidth / 2;
+    const top = ev.clientY - popup.offsetHeight / 2;
+
+    popup.style.left = Math.max(margin, Math.min(left, maxLeft)) + "px";
+    popup.style.top = Math.max(margin, Math.min(top, maxTop)) + "px";
+}
+
+//button labels that differ from the status stored in db
+const popup_status_values = { "cancel": "cancelled", "finish": "complete" };
+
+task_status_popup.addEventListener("click", function(ev) {
+    const button = ev.target.closest("button");
+    if (!button || !popup_task) return;
+
+    const task = popup_task;
+    const label = button.textContent.trim();
+    const status = popup_status_values[label] || label;
+    HideTaskPopups();
+
+    SetTaskStatus(task.getAttribute("task-id"), status, function() {
+        if (status === "complete" || status === "cancelled") {
+            task.remove(); //the list shows only active tasks
+            return;
+        }
+        const badge = task.querySelector(".task_status");
+        badge.className = "task_status " + status.replace(" ", "_");
+        badge.textContent = status;
+    });
+});
+
+task_priority_popup.addEventListener("click", function(ev) {
+    const button = ev.target.closest("button");
+    if (!button || !popup_task) return;
+
+    const task = popup_task;
+    const priority = button.textContent.trim();
+    HideTaskPopups();
+
+    SetTaskPriority(task.getAttribute("task-id"), priority, function() {
+        const badge = task.querySelector(".task_priority");
+        badge.className = "task_priority " + priority;
+        badge.textContent = priority;
+    });
+});
+
+//close popups by clicking elsewhere or pressing Escape
+document.addEventListener("click", function(ev) {
+    if (!ev.target.closest("#task_status_popup, #task_priority_popup, .task_status, .task_priority")) {
+        HideTaskPopups();
+    }
+});
+
+document.addEventListener("keydown", function(ev) {
+    if (ev.key === "Escape") {
+        HideTaskPopups();
+    }
+});
+
 tasks.addEventListener("click", function(ev) {
     var taskElement = ev.target.closest(".task");
     if (taskElement) {
         var taskId = taskElement.getAttribute("task-id");
         if (ev.target.classList.contains("task_status")) {
-            //alert("task status task: " + taskId);
-            task_priority_popup.style.display = "none";
-            task_status_popup.style.display = "none";
-            task_status_popup.style.display = "flex";
-            task_status_popup.style.left = (ev.clientX - 20) + 'px'; // Adjusted to center horizontally
-            //task_status_popup.style.top = (ev.clientY - task_status_popup.offsetHeight - 10) + 'px';
-            task_status_popup.style.bottom = (ev.clientY+20)+'px';
-            console.log(ev.clientX, ev.clientY);
+            ShowTaskPopup(task_status_popup, ev);
         } else if (ev.target.classList.contains("task_priority")) {
-            //alert("task priority task: " + taskId);
-            document.getElementById("task_priority_popup").style.display = "flex"; 
-            task_status_popup.style.display = "none";
-            task_priority_popup.style.display = "none";
-            task_priority_popup.style.display = "flex";
-            task_priority_popup.style.left = (ev.clientX - 20) + 'px'; // Adjusted to center horizontally
-            task_priority_popup.style.top = (ev.clientY - task_priority_popup.offsetHeight - 10) + 'px';   
-            console.log(ev.clientX, ev.clientY);
+            ShowTaskPopup(task_priority_popup, ev);
         } else if (ev.target.classList.contains("task_owner")) {
             alert("task owner task: " + taskId);
         } else if (ev.target.classList.contains("task_updates")){
@@ -152,11 +212,19 @@ tasks.addEventListener('change', function(event) {
  });
 
 
-function SetTaskPriority(taskId, priority){
+function SetTaskPriority(taskId, priority, onSaved){
 	console.log(taskId, priority);
  	const xhttp = new XMLHttpRequest();
           xhttp.onload = function() {
-
+            //the php script prints nothing on success, only an error text
+            if (this.status !== 200 || this.responseText.trim() !== "") {
+                alert("The priority could not be saved");
+            } else if (onSaved) {
+                onSaved();
+            }
+          }
+          xhttp.onerror = function() {
+            alert("The priority could not be saved");
           }
           
         xhttp.open("POST", "project_task_set_priority.php",true);
@@ -167,11 +235,19 @@ function SetTaskPriority(taskId, priority){
 	
 
 
-function SetTaskStatus(taskId, status){
+function SetTaskStatus(taskId, status, onSaved){
 	console.log(taskId, status);
 	const xhttp = new XMLHttpRequest();
           xhttp.onload = function() {
-
+            //the php script prints nothing on success, only an error text
+            if (this.status !== 200 || this.responseText.trim() !== "") {
+                alert("The status could not be saved");
+            } else if (onSaved) {
+                onSaved();
+            }
+          }
+          xhttp.onerror = function() {
+            alert("The status could not be saved");
           }
           
         xhttp.open("POST", "project_task_set_status.php",true);
