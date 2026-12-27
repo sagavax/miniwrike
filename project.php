@@ -164,7 +164,7 @@
 
             </div>
           
-            <div class="project_assigned_people_badges">
+          <!--   <div class="project_assigned_people_badges">
             	<?php
             			$sql = "SELECT *,ABS(DATEDIFF(assigned_date, now())) as duration from project_assigned_people WHERE project_id=$project_id"; //get list of ppl assigned to project including his duration
 							$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
@@ -185,7 +185,7 @@
 							}
 					?>
             </div>
-
+ -->
 
             <div class="assigned_people_list">
                 <!-- list of assigned ppl to project, add ppl, created new ppl -->
