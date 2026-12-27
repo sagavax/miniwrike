@@ -19,12 +19,12 @@ manage_contacts.addEventListener("click", function(event) {
   if (event.target.tagName === "BUTTON") {
     if (event.target.name === "sort_ascending") {
       sortAscending();
-      sort_contacts_messagex_box.textContent = "Sorted ascedting";
+      sort_contacts_messagex_box.textContent = "Sorted ascending";
     } 
 
     if (event.target.name === "sort_descending") {
       sortDescending();
-      sort_contacts_messagex_box.textContent = "Sprted descedting";
+      sort_contacts_messagex_box.textContent = "Sorted descending";
     }
 
     if (event.target.name === "add_contact") {

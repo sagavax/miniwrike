@@ -24,6 +24,7 @@
 				<?php
 					$project_id = $_SESSION['project_id'];
 					$user_id = $_SESSION['user_id'];
+					echo "<script>sessionStorage.setItem('project_id',$project_id)</script>";
 				?>
 			<!-- header -->
 				<?php include "include/header.php";?>
