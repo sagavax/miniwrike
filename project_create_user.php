@@ -82,20 +82,20 @@ $user_id = 1;
             	<div id="project_title"><!-- project title -->
 		            <?php
 
-$sql = "SELECT * from projects where id=$project_id";
-$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
-while ($row = mysqli_fetch_array($result)) {
-	$project_name = $row['project_name'];
-	$project_description = $row['project_descr'];
+						$sql = "SELECT * from projects where id=$project_id";
+						$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
+						while ($row = mysqli_fetch_array($result)) {
+							$project_name = $row['project_name'];
+							$project_description = $row['project_descr'];
 
-	//echo "<div id='project_short_details_wrap'>";
-	echo "<span style='float:left;font-weight:bold; font-size:26px; font-family:Roboto, Helvetica, Arial,sans-serif;margin-left:10px'>$project_name<br></span>"; //boldovo
-	echo "<span style='float:left;font-style:italic; font-size:12px; font-family:Roboto,Helvetica, Arial,sans-serif;color:#999;margin-left:15px'>$project_description</span>"; //italikom
-	//echo "</div>";
+							//echo "<div id='project_short_details_wrap'>";
+							echo "<span style='float:left;font-weight:bold; font-size:26px; font-family:Roboto, Helvetica, Arial,sans-serif;margin-left:10px'>$project_name<br></span>"; //boldovo
+							echo "<span style='float:left;font-style:italic; font-size:12px; font-family:Roboto,Helvetica, Arial,sans-serif;color:#999;margin-left:15px'>$project_description</span>"; //italikom
+							//echo "</div>";
 
-}
+						}
 
-?>
+						?>
 			   </div><!-- project title -->
 
 
@@ -121,12 +121,12 @@ while ($row = mysqli_fetch_array($result)) {
             			<tr>
             				<td>Technology</td><td><select name="project_technology">
             							<?php
-$sql = "SELECT * from project_technologies";
-$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
-while ($row = mysqli_fetch_array($result)) {
-	echo "<option value=" . $row['techn_id'] . ">" . $row['technology_descr'] . "</option>";
-}
-?>
+												$sql = "SELECT * from project_technologies";
+												$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
+												while ($row = mysqli_fetch_array($result)) {
+													echo "<option value=" . $row['techn_id'] . ">" . $row['technology_descr'] . "</option>";
+												}
+												?>
             				</select></td>
             			</tr>
             			<tr>
