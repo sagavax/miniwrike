@@ -7,9 +7,11 @@ const assigned_pepple_list_header = document.querySelector(".assigned_people_lis
 const assigned_pepple_list_header_input = document.querySelector(".assigned_people_list header input");
 const project_assigned_people_wrap = document.querySelector(".project_assigned_people_wrap");
 const roles = document.querySelector("#assign_role");
+const assigned_roles =  document.querySelector(".assigned_roles");
 const techs = document.querySelector("#assign_technology");
 var projectId = localStorage.getItem('project_id');
 const people = document.querySelector("#assign_person");
+let roleAssignmentInProgress = false;
 //const project_managers_wrap = document.querySelector(".project_managers_wrap");
 const project_managers = document.querySelector(".project_managers");
 const pm_wrap_header = document.querySelector(".pm_wrap_header");
@@ -25,6 +27,12 @@ const add_person_project_technology_dialog = document.getElementById("add_person
 console.log(projectId);
 
 loadProjectIdSessio();
+
+
+assigned_roles.addEventListener("click", (event) => {
+    assign_role.showModal();
+    }
+)
 
 
 project_users_pagination.addEventListener("click", (event)=> {
@@ -44,7 +52,7 @@ project_managers.addEventListener("click", (event)=>{
 })
 
 
-project_assigned_people_badges.addEventListener("click", (event)=> {
+/* project_assigned_people_badges.addEventListener("click", (event)=> {
     if(event.target.tagName==="BUTTON"){
         const userId = event.target.closest(".assigned_person_badge").getAttribute("user-id");
         alert(userId);
@@ -53,7 +61,7 @@ project_assigned_people_badges.addEventListener("click", (event)=> {
            project_assigned_people_badges.removeChild(userElement); 
            reloadAssignedPeople(); 
     } 
-})
+}) */
 
 
 
@@ -182,50 +190,42 @@ document.getElementById("add_new_technology").addEventListener("click", function
 //assign technology(ies)
 // Assign technology(ies
 
-techs.addEventListener("change", function(event) {
+techs.addEventListener("change", async function(event) {
     if (event.target.tagName === "SELECT") {
         const tech_id = event.target.options[event.target.selectedIndex].value;
         const technology = event.target.options[event.target.selectedIndex].text.trim();
 
         const projectId = localStorage.getItem("project_id");
 
-        GetAllAssignedTechnologies(projectId, function(assigned_techs) {
-            console.log(assigned_techs); // Log the assigned technologies for debugging
-
-            // Ensure case-insensitive comparison
-            const techExists = assigned_techs.map(t => t.toLowerCase()).indexOf(technology.toLowerCase()) !== -1;
+        try {
+            const assignedTechs = await GetAllAssignedTechnologies(projectId);
+            const techExists = assignedTechs.some(
+                assignedTech => assignedTech.toLowerCase() === technology.toLowerCase()
+            );
 
             if (techExists) {
                 alert("Already assigned");
             } else {
                 AssignProjectTechnology(tech_id, projectId);
-                // alert("Not assigned"); // This seems unnecessary if AssignProjectTechnology is called
             }
-        });
+        } catch (error) {
+            console.error("Unable to check assigned technologies:", error);
+            alert("Unable to check assigned technologies");
+        }
     }
 });
 
 roles.addEventListener("change", function(event) {
     if (event.target.tagName === "SELECT") {
+        if (roleAssignmentInProgress) {
+            return;
+        }
+
         const role_index = event.target.options[event.target.selectedIndex].value;
-        const role = event.target.options[event.target.selectedIndex].text.trim();
-        console.log(role);
-        
+
         const projectId = localStorage.getItem("project_id");
-
-        GetAllAssignedRoles(projectId, function(assigned_roles) {
-            console.log(assigned_roles); // Log the assigned roles array
-
-            // Ensure case-insensitive comparison
-            const roleExists = assigned_roles.map(r => r.toLowerCase()).indexOf(role.toLowerCase()) !== -1;
-
-            if (roleExists) {
-                alert("Already assigned");
-            } else {
-                AssignProjectRole(role_index, projectId);
-                // alert("not assigned"); // This seems unnecessary if AssignProjectRole is called
-            }
-        });
+        roleAssignmentInProgress = true;
+        AssignProjectRole(role_index, projectId);
     }
 });
 
@@ -349,10 +349,30 @@ function AssignProjectPerson(personId, projectId){
 function AssignProjectRole(roleId, projectId){
 	 const xhttp = new XMLHttpRequest();
 	  xhttp.onload = function() {
-        if (xhttp.status >= 200 && xhttp.status < 300) {
-        	GetLastestRole(projectId);
+        roleAssignmentInProgress = false;
+
+        try {
+            const response = JSON.parse(xhttp.responseText);
+
+            if (response.status === "success") {
+                GetLastestRole(projectId);
+            } else if (response.status === "already_assigned") {
+                alert("Already assigned");
+            } else {
+                console.error("Unable to assign role:", response.message);
+                alert("Unable to assign role");
+            }
+        } catch (error) {
+            console.error("Invalid role assignment response:", error);
+            alert("Unable to assign role");
         }
-      } 	
+      }
+
+    xhttp.onerror = function() {
+        roleAssignmentInProgress = false;
+        console.error("Unable to assign role");
+        alert("Unable to assign role");
+    };
 	 
 	 xhttp.open("POST", "project_assign_role.php", true);
         xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
@@ -461,40 +481,30 @@ function GetLastestRole(projectId){
 }
 
 
-function GetAllAssignedRoles(projectId, callback){
-	const xhttp = new XMLHttpRequest();
-	  xhttp.onload = function() {
-        if (xhttp.status >= 200 && xhttp.status < 300) {
-        	const jsonData = JSON.parse(this.responseText); // Parse the JSON response
-        	var assigned_roles = [];
-        	for (var i = 0; i < jsonData.length; i++) {
-				    
-				    var role = jsonData[i];
-				    assigned_roles.push(role.role_name);
-				}
-		  callback(assigned_roles);		
-        }
-      } 	
-    xhttp.open("GET", "project_get_list_assigned_roles.php?project_id="+projectId, true);
-    xhttp.send();
-}
+function GetAllAssignedTechnologies(projectId) {
+    return new Promise(function(resolve, reject) {
+        const xhttp = new XMLHttpRequest();
 
-function GetAllAssignedTechnologies(projectId, callback){
-	const xhttp = new XMLHttpRequest();
-	  xhttp.onload = function() {
-        if (xhttp.status >= 200 && xhttp.status < 300) {
-        	const jsonData = JSON.parse(this.responseText); // Parse the JSON response
-        	var assigned_techs = [];
-        	for (var i = 0; i < jsonData.length; i++) {
-				    
-				    var tech = jsonData[i];
-				    assigned_techs.push(tech.technology_name);
-				}
-		  callback(assigned_techs);		
-        }
-      } 	
-    xhttp.open("GET", "project_get_list_assigned_techs.php?project_id="+projectId, true);
-    xhttp.send();
+        xhttp.onload = function() {
+            if (xhttp.status >= 200 && xhttp.status < 300) {
+                try {
+                    const jsonData = JSON.parse(xhttp.responseText);
+                    resolve(jsonData.map(tech => tech.technology_name));
+                } catch (error) {
+                    reject(error);
+                }
+            } else {
+                reject(new Error("Request failed with status " + xhttp.status));
+            }
+        };
+
+        xhttp.onerror = function() {
+            reject(new Error("Unable to load assigned technologies"));
+        };
+
+        xhttp.open("GET", "project_get_list_assigned_techs.php?project_id=" + projectId, true);
+        xhttp.send();
+    });
 }
 
 

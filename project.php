@@ -163,30 +163,7 @@
 
 
             </div>
-          
-          <!--   <div class="project_assigned_people_badges">
-            	<?php
-            			$sql = "SELECT *,ABS(DATEDIFF(assigned_date, now())) as duration from project_assigned_people WHERE project_id=$project_id"; //get list of ppl assigned to project including his duration
-							$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
-							$numrows = mysqli_num_rows($result);
-							if ($numrows == 0) {
-								echo "<span>No ppl assigned to this project</span>";} else {
-								while ($row = mysqli_fetch_array($result)) {
-								    $id = htmlspecialchars($row['id'], ENT_QUOTES, 'UTF-8');
-								    $user_id = htmlspecialchars($row['user_id'], ENT_QUOTES, 'UTF-8');
-								    $user_name = htmlspecialchars(GetUserNameById($user_id), ENT_QUOTES, 'UTF-8');
-
-								    $assigned_date = htmlspecialchars($row['assigned_date'], ENT_QUOTES, 'UTF-8');
-								    $image = "img/non-avatar_32.jpg"; // This should ideally be dynamic
-								    $duration = htmlspecialchars($row['duration'], ENT_QUOTES, 'UTF-8');
-
-								    echo "<div class='assigned_person_badge' user-id=$id>" .GetUserNameById($id)."<button type='button' class='button'><i class='fa fa-times'></i></button></div>";
-								}
-							}
-					?>
-            </div>
- -->
-
+         
             <div class="assigned_people_list">
                 <!-- list of assigned ppl to project, add ppl, created new ppl -->
                 <header><h3> Assigned people to the project </h3><input type="text" placeholder="search people here..." autocomplete="off"><button type='button' id='reload_people' class='button'><i class='fa fa-refresh'></i></button><button type='button' id='add_new_person' class='button'><i class='fa fa-plus'></i></button></header>
