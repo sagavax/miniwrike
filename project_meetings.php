@@ -7,7 +7,6 @@ echo "<div class='project_meetings'>";
 	$sql = "SELECT * from project_meetings where project_id=$project_id";
 	$result = mysqli_query($db, $sql) or die("MySQL ERROR: " . mysqli_error());
 	while ($row = mysqli_fetch_array($result)) {
-		$i++;
 		$id = $row['id'];
 		//$created_by = $row['created_by'];
 		$meeting_title = $row['meeting_title'];

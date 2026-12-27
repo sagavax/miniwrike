@@ -13,12 +13,10 @@ if (isset($_GET['project_id'])) {
 		<li><a href="project_comments.php">Comments</a></li>
 		<li><a href="project_events.php">Events*</a></li>
 		<li><a href="project_stream.php">Project stream</a></li>
-		<li><a href="project_docs.php">Docs*</a></li>
 		<li><a href="project_conversation.php">Chat</a></li>
-		<!--<li><a href="project_links.php">Links</a></li>-->
 		<li><a href="project_workload.php">Workload</a></li>
 		<li><a href="project_contacts.php">Contacts*</a></li>
-		<li><a href="miniwrike_ideas.php">Ideas</a></li>
-		<li><a href="miniwrike_bugs.php">Bugs</a></li>
+		<li><a href="administration/index.php">Administration</a></li>
+		<li><a href="logout.php">Logout</a></li>
 	 </ul>
 </div>
