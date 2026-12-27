@@ -1,10 +1,12 @@
 
 .add_project_comment {
-    margin-top:20px;
+    margin-top: 20px;
     box-sizing: border-box;
     margin-bottom: 20px;
-    height:40px;
+    height: 40px;
     display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 #add_project_comment form {
