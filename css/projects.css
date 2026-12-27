@@ -84,8 +84,11 @@
 
 #create_new_project {
     width: 60%;
-    height: 400px;
+    height: 450px;
 }
+
+#create_new_project {}
+
 
 .project .project_priority {
     width: 80%;
