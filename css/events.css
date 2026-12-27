@@ -346,6 +346,16 @@
 }
 
 #meeting_add_change_location {
-    height: 50%;
-    width: 50%;
+      width: 50%;
+      border-radius: 5px;
+}
+
+.meeting_location_buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.meeting_location:hover {
+    cursor: pointer;
 }

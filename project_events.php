@@ -68,12 +68,22 @@ session_start();
 				</div>
 					<div class="meeting_tech">
 					<select name="type_of_meeting">
-						<option value="0">----- choose thhe meeting type -----</option>
-						<option value="1">Meeting room</option>
-						<option value="2">Google meet</option>
-						<option value="3">Teams</option>
-						<option value="4">Webex</option>
-						<option value="5">Zoom</option>
+						<option value="0">----- choose the meeting type -----</option>
+						<optgroup label="In person / phone">
+							<option value="1">Meeting room</option>
+							<option value="6">Phone call</option>
+						</optgroup>
+						<optgroup label="Online">
+							<option value="2">Google Meet</option>
+							<option value="3">Microsoft Teams</option>
+							<option value="5">Zoom</option>
+							<option value="4">Webex</option>
+							<option value="7">Slack huddle</option>
+							<option value="8">Discord</option>
+							<option value="9">Jitsi Meet</option>
+							<option value="10">GoTo Meeting</option>
+							<option value="11">WhatsApp</option>
+						</optgroup>
 					</select>
 				</div>
 					Meeting: <!-- <div class="button_group"><button type="button" class="button">Zoom</button><button type="button" class="button">Teams</button><button type="button" class="button">Webex</button><button type="button" class="button">Google meet</button></div>-->
@@ -96,7 +106,17 @@ session_start();
 			</dialog>
 
 			<dialog id="meeting_add_change_location">
-				
+				<div class="meeting_location_buttons">
+					<button type="button" class="button" name="change_location">Google Meet</button>
+					<button type="button" class="button" name="change_location">Microsoft Teams</button>
+					<button type="button" class="button" name="change_location">Zoom</button>
+					<button type="button" class="button" name="change_location">Webex</button>
+					<button type="button" class="button" name="change_location">Slack huddle</button>
+					<button type="button" class="button" name="change_location">Discord</button>
+					<button type="button" class="button" name="change_location">Jitsi Meet</button>
+					<button type="button" class="button" name="change_location">GoTo Meeting</button>
+					<button type="button" class="button" name="change_location">WhatsApp</button>
+				</div>
 			</dialog>
 	
 

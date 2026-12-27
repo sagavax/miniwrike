@@ -5,13 +5,22 @@ const dialog_attendees_new = document.getElementById("meeting_attendees_new");
 const dialog_add_change_meeting_location = document.getElementById("meeting_add_change_location");
 const project_event_manager_wrap = document.querySelector(".project_event_manager_wrap header");
 const new_meeting_dialog = document.getElementById("new_meeting");
-
+const meeting_add_change_location = document.querySelector("#meeting_add_change_location");
+let location_meeting_id = null; //meeting whose location is being changed
 
 project_event_manager_wrap.addEventListener("click", (event)=>{
     if(event.target.tagName==="BUTTON"){
         new_meeting.showModal();
     }
 })
+
+meeting_add_change_location.addEventListener("click",(event)=>{
+    if(event.target.name==="change_location"){
+        updateMeetingLocation(location_meeting_id, event.target.textContent.trim());
+        meeting_add_change_location.close();
+    }
+})
+
 
 meeting_createButton.addEventListener("click", createNewMeeting);
 
@@ -27,10 +36,13 @@ project_meetings.addEventListener("click", function(event) {
             }
         } else if (event.target.name === "cancel_meeting") {
             // cancelMeeting();
-        } else if (event.target.name === "add_location") {
-            updateMeetingLocation(meetingId);
-            console.log("change location");
         }
+    } 
+
+    //click on the location or on the "+ location" button inside it
+    if (event.target.closest(".meeting_location")) {
+        location_meeting_id = event.target.closest(".meeting").getAttribute("meeting-id");
+        meeting_add_change_location.showModal();
     }
 });
 
@@ -124,7 +136,7 @@ function updateMeetingTitle(title, meetingId) {
     xhttp.send(data);
 }
 
-function updateMeetingLocation(meetingId) {
+function updateMeetingLocation(meetingId, meetingLocation) {
     const xhttp = new XMLHttpRequest();
     xhttp.onload = function() {
         if (xhttp.status >= 200 && xhttp.status < 300) {
@@ -133,7 +145,6 @@ function updateMeetingLocation(meetingId) {
             if (meetingElement) {
                 var meetingLocationElement = meetingElement.querySelector('.meeting_location');
                 if (meetingLocationElement) {
-                    const meetingLocation = "MS Teams";
                     meetingLocationElement.textContent = meetingLocation;
                 } else {
                     console.error('Meeting location element not found within the specified meeting element.');
@@ -141,12 +152,12 @@ function updateMeetingLocation(meetingId) {
             }
         } else {
             console.error('Failed to update location');
+            alert("The location could not be saved");
         }
     };
     xhttp.open("POST", "project_meeting_update_location.php", true);
     xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
     const projectId = localStorage.getItem("project_id");
-    const meetingLocation = "MS Teams";  // Assuming this is the new location value
-    const data = "meeting_id="+meetingId+"&meeting_location="+meetingLocation+"&project_id="+projectId;
+    const data = "meeting_id="+encodeURIComponent(meetingId)+"&meeting_location="+encodeURIComponent(meetingLocation)+"&project_id="+encodeURIComponent(projectId);
     xhttp.send(data);
 }
