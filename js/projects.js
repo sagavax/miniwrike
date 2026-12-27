@@ -80,7 +80,13 @@ function createNewProject(){
   const xhttp = new XMLHttpRequest();
   xhttp.onload = function() {
     if (xhttp.status >= 200 && xhttp.status < 300) {
-      alert("Project has been created successfully!");
+      const bugbuster_messages = {
+        created: "\nThe application has been created in BugBuster too.",
+        exists: "\nThe application already exists in BugBuster.",
+        failed: "\nThe application could not be created in BugBuster!"
+      };
+      const result = JSON.parse(xhttp.responseText);
+      alert("Project has been created successfully!" + (bugbuster_messages[result.bugbuster] || ""));
       window.location.reload(); //show the new project in the list
     } else {
       alert("Project could not be created: " + xhttp.responseText);
