@@ -7,7 +7,7 @@ const project_action = document.querySelector(".project_action"); //project acti
 
 
 project_name.addEventListener("keyup", function(){
-  var modifiedString = project_name.value.replace(/ /g, "_");
+  var modifiedString = project_name.value.replace(/ /g, "_").slice(0, project_code.maxLength);
   project_code.value = modifiedString;
 
 })
@@ -50,14 +50,14 @@ sortButtonsWrap.addEventListener("click",function(event){
   }
 })
 
-project_action.addEventListener("click", function(eveny){
+project_action.addEventListener("click", function(event){
   if(event.target.tagName==="BUTTON"){
     if(event.target.name==="new_project"){
         if(project_name.value===""){
           alert("project name can not be empty!!!!");
           project_name.focus();
         } else {
-            //createNewProject();  
+            createNewProject();  
         }
         
     } 
@@ -68,3 +68,29 @@ project_action.addEventListener("click", function(eveny){
 })
 
 
+function createNewProject(){
+  const data = new URLSearchParams({
+    project_name: project_name.value,
+    project_code: project_code.value,
+    project_customer: create_new_project.querySelector("[name='customer']").value,
+    project_category: document.getElementById("project_category").value,
+    project_description: document.getElementById("project_description").value
+  });
+
+  const xhttp = new XMLHttpRequest();
+  xhttp.onload = function() {
+    if (xhttp.status >= 200 && xhttp.status < 300) {
+      alert("Project has been created successfully!");
+      window.location.reload(); //show the new project in the list
+    } else {
+      alert("Project could not be created: " + xhttp.responseText);
+    }
+  };
+  xhttp.onerror = function() {
+    alert("Project could not be created");
+  };
+
+  xhttp.open("POST", "project_create.php", true);
+  xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+  xhttp.send(data.toString());
+}

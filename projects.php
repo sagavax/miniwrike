@@ -82,8 +82,12 @@ session_start();
   </div>
 
   <dialog id="create_new_project">
-    <input type="text" name="project_name" id="project_name" placeholder="Project Name" autocomplete="off" />
-    <input type="text" name="project_code" id="project_code" placeholder="Project Code" autocomplete="off" />
+    <input type="text" name="project_name" id="project_name" placeholder="Project Name" maxlength="30" autocomplete="off" />
+    <input type="text" name="project_code" id="project_code" placeholder="Project Code" maxlength="20" autocomplete="off" />
+    <select name="project_category" id="project_category">
+      <option value="application">Application</option>
+      <option value="other">Other</option>
+    </select>  
     <div class="customer_wrap">
       <?php echo GetCustomerList(); ?>
       <button type="button" name="new_customer" title="Add new customer"><i class="fa fa-plus"></i></button>
