@@ -1,11 +1,12 @@
 <?php
 
-    include '../../includes/dbconnect.php';
+    include '../include/dbconnect.php';
      
-    $idea_title = $_POST['idea_title'];
-    $idea_text = $_POST['idea_text'];
-    $idea_priority = $_POST['idea_priority'];
-    $idea_status = $_POST['idea_status'];
+    $idea_title = $_POST['idea_title'] ?? '';
+    $idea_text = $_POST['idea_text'] ?? '';
+
+    $idea_priority = empty($_POST['idea_priority']) ? 'low' : $_POST['idea_priority'];
+    $idea_status = empty($_POST['idea_status']) ? 'new' : $_POST['idea_status'];
      
 
     $data = [
@@ -13,10 +14,10 @@
     'idea_text' => $idea_text,
     'idea_priority' => $idea_priority,
     'idea_status' => $idea_status,
-    'idea_application' => 'minecraft'
+    'idea_application' => 'miniwrike'
 ];
 
-$api_host = (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? 'http://localhost/bugbuster' : 'https://bugbuster.tmisura.sk';
+$api_host = (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST'] === 'localhost') ? 'http://localhost/bugbuster' : 'https://bugbuster.sk';
 
 
 $curl = curl_init();

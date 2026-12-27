@@ -1,7 +1,7 @@
 <?php
 
-        include_once("../includes/dbconnect.php");
-        include_once("../includes/functions.php");
+        include_once("../include/dbconnect.php");
+        include_once("../include/functions.php");
 ?>
         
 <!DOCTYPE html>
@@ -10,21 +10,17 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Minecraft IS -what's new</title>
+    <title>miniwrike - what's new</title>
     <link href='https://fonts.googleapis.com/css?family=Roboto:400,300,300italic,700,700italic,400italic' rel='stylesheet' type='text/css'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
     <link rel="stylesheet" href="../css/style.css?<?php echo time(); ?>">
     <link href='https://fonts.googleapis.com/css?family=Noto+Sans:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-    <script src="../js/news.js" defer></script>
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../padlock.png">
 </head>
 <body>
 
-<?php include "../includes/header.php" ?>
+<?php include "../include/header.php" ?>
     <div class="main_wrap">
-        <div class="tab_menu">
-            <?php include("../includes/vanila_menu.php"); ?>
-        </div><!--tab_menu-->
     <div class="content">
         <div class="list">
             <div class="add_news">
@@ -33,7 +29,7 @@
             <div class="news_view">
                 <?php 
                     $get_news = "SELECT * from news ORDER by news_id DESC";
-                    $result_news = mysqli_query($link, $get_news) or die("MySQLi ERROR: ".mysqli_error($link));
+                    $result_news = mysqli_query($db, $get_news) or die("MySQLi ERROR: ".mysqli_error($db));
                     while($row_news = mysqli_fetch_array($result_news)){
                         $news_id = $row_news['news_id'];
                         $news_text = $row_news['news_text'];

@@ -1,0 +1,198 @@
+.dashboard_wrap {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dashboard_header {
+    height: 50px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 70px;
+    background: #e9eaed;
+}
+
+.tile_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: #e9eaed;
+}
+
+.tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    height: 250px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px #666 solid;
+    /* background-color: #162432;
+    color: #fdf376;
+     */
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px;
+    flex-direction: column;
+    /* border: 1px #fdf376 solid; */
+    /* box-shadow: 3px 3px 20px rgba(0, 0, 0, .5); */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tile_title {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    /* color: #fdf376; */
+    align-items: center;
+    justify-content: center;
+    font-family: 'Open Sans', Helvetica, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    gap: 10px;
+}
+
+.tile_info {
+    /* background-color: #fdf376; */
+    position: absolute;
+    display: flex;
+    box-sizing: border-box;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Open Sans', Helvetica, sans-serif;
+    font-size: 18px;
+    bottom: 0;
+    color: #fff;
+    /* font-family: 'Noto Sans', sans-serif; */
+    font-weight: normal;
+    height: 50px;
+    width: 100%;
+    transition: height 0.5s;
+    background: #099cdb;
+    border: 1px #099cdb solid;
+}
+
+.tile button {
+    position: absolute;
+    top:5px;
+    right:5px;
+    border-radius: 5px;
+}
+
+.list-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.add-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.add-buttons button {
+   cursor: pointer;
+   height:160px;
+   width: 160px;
+   font-size: 20px;
+   font-weight: bold;
+}
+
+#add-idea-dialog, #add-bug-dialog {
+    width: 60%;
+    height: 350px;
+    border: 2px solid #3a3a42;
+    border-radius: 5px;
+    background-color: #fff;
+    padding: 20px;
+    color: #6b7c93;
+    font-family: 'Open Sans', sans-serif;
+    top:25%;
+    left:25%;
+    background: #e9eaed;
+}
+
+#add-idea-dialog input, #add-bug-dialog input {
+    height: 40px;
+    box-sizing: border-box;
+    padding:10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    width: 100%;
+    border: 2px solid #3a3a42;
+}
+
+#add-idea-dialog input:focus, #add-bug-dialog input:focus, #add-idea-dialog textarea:focus, #add-bug-dialog textarea:focus,#add-idea-dialog select:focus, #add-bug-dialog select:focus {
+    background: #b4e7fc;
+}
+
+#add-idea-dialog textarea, #add-bug-dialog textarea {
+    width: 100%;
+    height: 100px;
+    background-color: #fff;
+    border: 2px solid #3a3a42;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-family: 'Open Sans', sans-serif;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+.idea_priority_status_wrap,.bug_priority_status_wrap {
+    display: flex;
+    gap:10px;
+}
+
+
+#add-idea-dialog select, #add-bug-dialog select {
+   flex: 1;    
+   height:40px;
+   border-radius: 5px;
+   font-size: 14px;
+   font-family: 'Open Sans', sans-serif;
+   box-sizing: border-box;
+   padding:10px;
+   margin-top: 5px;
+   margin-bottom: 5px;
+   border: 2px solid #3a3a42;
+
+}
+
+
+.new_idea_action, .new_bug_action {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+.new_idea_action button, .new_bug_action button {
+    width: 100px;
+    border-radius: 5px;
+}
