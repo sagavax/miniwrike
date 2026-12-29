@@ -1448,11 +1448,7 @@ hr {
     filter: alpha(opacity=0);
 }
 
-dialog {
-    position: relative;
-}
-
-dialog button {
+dialog .dialog_header button {
     position: absolute;
     top: 5px;
     right:5px;

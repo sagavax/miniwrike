@@ -54,6 +54,7 @@
 					$project_name = $row['project_name'];
 					$project_description = $row['project_descr'];
 					$project_status = $row['project_status'];
+					$project_category = $row['project_category'];
 					$project_created = $row['established_date'];
 					$customer_id = $row['project_customer'];
 					$customer_name = GetCustomerName($customer_id);
@@ -66,9 +67,12 @@
 					echo "<input type='text' name='project_name' value='$project_name' title='project name' placeholder='Project name ...'>";
 					echo "<input type='text' name='project_code' value='$project_code'  title='project code' placeholder='project code ...'>";
 					
+					$application_selected = ($project_category == 'application') ? "selected='selected'" : "";
+					$other_selected = ($project_category == 'other') ? "selected='selected'" : "";
+
 					echo "<select name='project_category' id='project_category'>";
-      						echo "<option value='application'>Application</option>";
-      						echo "<option value='other'>Other</option>";
+      						echo "<option value='application' $application_selected>Application</option>";
+      						echo "<option value='other' $other_selected>Other</option>";
     				echo "</select>";
 
 					echo "<textarea name='project_description'  title='project description'  placeholder='Project description...' onload='textAreaAdjust(this)'>$project_description</textarea>";

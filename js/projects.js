@@ -15,14 +15,13 @@ project_name.addEventListener("keyup", function(){
 
 projects.addEventListener("click", function(event){
   var project_id = event.target.closest(".project").getAttribute("project-id");
+  if(event.target.closest("button[name='close_project']")){
+    updateProjectStatus(project_id);
+    return; //do not open the project
+  }
   localStorage.setItem('project_id',project_id);
   localStorage.setItem('current_project',project_id);
   window.location.href="project.php?project_id="+project_id;
-  if(event.target.tagName==="BUTTON"){
-    if(event.target.name==="close_project"){
-      updateProjectStatus(project_id);
-    }
-  }
 })
 
 
@@ -112,15 +111,18 @@ function updateProjectStatus(projectID){
     xhttp.onload = function() {
     if (xhttp.status >= 200 && xhttp.status < 300) {
         const response = JSON.parse(xhttp.responseText);
-        if(response.status==="cancelled") {
+        if(response.project_status==="cancelled") {
           alert("Project has been cancelled");
+          document.querySelector(".project[project-id='"+projectID+"']").remove(); //remove the project from the list
           return;
         }
         
+    } else {
+      alert("Project could not be cancelled: " + xhttp.responseText);
     }
   }
    xhttp.open("POST", "projects_status_update.php", true);
   xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
-  data = "project_id="+projectID;
+  const data = "project_id="+projectID;
   xhttp.send(data.toString());
 }
