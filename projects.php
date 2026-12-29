@@ -68,8 +68,10 @@ session_start();
           //echo "";
           echo "<p>$project_descr</p>";
           echo "<span>" . ProjectDuration($id) . "</span>";
-          echo "<div class='project_category'>$project_category</div>";
-          echo "<div class='project_status'>$project_status</div>";          
+          echo "<div class='project_category_status_wrap'><div class='project_category'>$project_category</div><div class='project_status'>$project_status</div>";
+          echo "</div>";
+          //echo "<div class='project_category'>$project_category</div>";
+          //echo "<div class='project_status'>$project_status</div>";          
           echo "<button type='button' name='close_project'><i class='fa fa-times'></i></button>";
         echo "</div>";
       }

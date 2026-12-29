@@ -16,7 +16,9 @@ project_name.addEventListener("keyup", function(){
 projects.addEventListener("click", function(event){
   var project_id = event.target.closest(".project").getAttribute("project-id");
   if(event.target.closest("button[name='close_project']")){
-    updateProjectStatus(project_id);
+    if(confirm("Cancel this project?")){
+      updateProjectStatus(project_id);
+    }
     return; //do not open the project
   }
   localStorage.setItem('project_id',project_id);

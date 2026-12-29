@@ -53,15 +53,17 @@
     border: 1px #0B1A27 solid;
     color: #189ab4;
     cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .project button:hover {
-    opacity: 0.8;
+    color: #5FA3D1;
 }
 
-#main #projects_grid .project:hover {
+/* #main #projects_grid .project:hover {
     opacity: 0.8;
-}
+} */
 
 
 #main #projects_grid .project h2 {
@@ -89,12 +91,7 @@
     margin-top:20px;
 }
 
-.project_status {
-	font-weight: bold;
-	font-size: 16px;
-	color:green;
-	padding: 5px;
-}
+
 
 #create_new_project {
     width: 60%;
@@ -112,7 +109,7 @@
     height: 50px;
     /*background-color: rebeccapurple;*/
     /*background-color: #8855BB;*/
-    background: #3f8abf;
+    /* background: #3f8abf; */
     background-color: #5FA3D1;
     border-radius: 0 10px 10px 0;
     position: absolute;
@@ -124,12 +121,31 @@
     box-sizing: border-box;
     padding-left: 20px;
     font-family: 'Roboto',sans-serif;
+    font-weight: 600;
 }
 
 .project_category {
-    font-size: 16px;
-    margin-top:5px;
-    color: #189ab4;
-    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 14px;
+    padding:5px;
+    border:1px #38bdf859 solid;
+    color: #38bdf8;
+    border-radius:5px;
 }
 
+.project_category_status_wrap {
+    margin-top:10px;
+    display: flex;
+    width: 100%;
+    flex:1;
+    gap:10px;
+}
+
+.project_status {
+	font-weight: bold;
+	font-size: 14px;
+    border: 1px #4ade8059 solid;
+    color:#4ade80;
+	padding: 5px;
+    border-radius: 5px;
+}
