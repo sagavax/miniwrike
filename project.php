@@ -65,6 +65,12 @@
 
 					echo "<input type='text' name='project_name' value='$project_name' title='project name' placeholder='Project name ...'>";
 					echo "<input type='text' name='project_code' value='$project_code'  title='project code' placeholder='project code ...'>";
+					
+					echo "<select name='project_category' id='project_category'>";
+      						echo "<option value='application'>Application</option>";
+      						echo "<option value='other'>Other</option>";
+    				echo "</select>";
+
 					echo "<textarea name='project_description'  title='project description'  placeholder='Project description...' onload='textAreaAdjust(this)'>$project_description</textarea>";
 					//echo "<input type='text' name='project_customer' value='$customer_name' placeholder='customer ...'>";
 

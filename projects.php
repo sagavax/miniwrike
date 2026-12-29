@@ -44,12 +44,8 @@ session_start();
 
     <div id="projects_grid">
       <?php
-      $sql = "SELECT * FROM projects WHERE project_status='new' 
-              UNION ALL 
-              SELECT * FROM projects WHERE project_status='in progress' 
-              UNION ALL 
-              SELECT * FROM projects WHERE project_status='pending'";
-      $result = mysqli_query($db, $sql) or die(mysqli_error($db));
+      $get_projects = "SELECT * FROM projects WHERE project_status NOT IN ('cancelled','completed')";
+      $result = mysqli_query($db, $get_projects) or die(mysqli_error($db));
 
       $alternate = "2";
 
@@ -58,22 +54,23 @@ session_start();
         $project_name = $row['project_name'];
         $project_descr = $row['project_descr'];
         $customer_id = $row['project_customer'];
+        $project_category = $row['project_category'];
         $established_date = $row['established_date'];
         $project_status = $row['project_status'];
 
         $established_date = ($established_date == '0000-00-00') ? 'N/A' : $established_date;
-        $color = ($alternate == "1") ? "even" : "odd";
-        $alternate = ($alternate == "1") ? "2" : "1";
 
-        $NrofTask = NrofTasks($id);
-        $customer_name = GetCustomerName($customer_id);
+        //$NrofTask = NrofTasks($id);
+        //$customer_name = GetCustomerName($customer_id);
 
         echo "<div class='project' project-id='$id' project-status='$project_status'>";
-        echo "<div class='project_priority'>$project_name</div>";
-        //echo "";
-        echo "<p>$project_descr</p>";
-        echo "<span>" . ProjectDuration($id) . "</span>";
-        echo "<div class='project_status'>$project_status</div>";
+          echo "<div class='project_priority'>$project_name</div>";
+          //echo "";
+          echo "<p>$project_descr</p>";
+          echo "<span>" . ProjectDuration($id) . "</span>";
+          echo "<div class='project_category'>$project_category</div>";
+          echo "<div class='project_status'>$project_status</div>";          
+          echo "<button type='button' name='close_project'><i class='fa fa-times'></i></button>";
         echo "</div>";
       }
       ?>

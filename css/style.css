@@ -1448,6 +1448,16 @@ hr {
     filter: alpha(opacity=0);
 }
 
+dialog {
+    position: relative;
+}
+
+dialog button {
+    position: absolute;
+    top: 5px;
+    right:5px;
+}
+
 
 .dialog_action {
     display: flex;

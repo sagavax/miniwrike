@@ -38,15 +38,29 @@
 #main #projects_grid .project {
     border:1px #d1d1d1 solid;
     padding: 20px 20px 20px 60px;
-    background-color: #fff;
+    background-color: #0B1A27;
     box-shadow: 1px 1px 40px rgba( 0 0 0 / .01);
     border-radius: 10px;
     position: relative;
     cursor: pointer;
 }
 
+.project button {
+    position: absolute;
+    top:5px;
+    right:5px;
+    background-color: #0B1A27;
+    border: 1px #0B1A27 solid;
+    color: #189ab4;
+    cursor: pointer;
+}
+
+.project button:hover {
+    opacity: 0.8;
+}
+
 #main #projects_grid .project:hover {
-    background: aliceblue;
+    opacity: 0.8;
 }
 
 
@@ -58,7 +72,7 @@
 
 #main #projects_grid .project span,
 #main #projects_grid .project {
-    color: #727272;
+    color: #fff;
 }
 
 .project p {
@@ -112,4 +126,10 @@
     font-family: 'Roboto',sans-serif;
 }
 
+.project_category {
+    font-size: 16px;
+    margin-top:5px;
+    color: #189ab4;
+    margin-bottom: 5px;
+}
 
