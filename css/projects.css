@@ -121,15 +121,13 @@
     box-sizing: border-box;
     padding-left: 20px;
     font-family: 'Roboto',sans-serif;
-    font-weight: 600;
 }
 
 .project_category {
-    font-weight: bold;
     font-size: 14px;
     padding:5px;
-    border:1px #38bdf859 solid;
-    color: #38bdf8;
+    border:1px #189ab4 solid;
+    color: #189ab4;
     border-radius:5px;
 }
 
@@ -144,7 +142,7 @@
 .project_status {
 	font-weight: bold;
 	font-size: 14px;
-    border: 1px #4ade8059 solid;
+    border: 1px #4ade80 solid;
     color:#4ade80;
 	padding: 5px;
     border-radius: 5px;
