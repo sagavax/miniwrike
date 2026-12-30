@@ -120,3 +120,10 @@
     width: 100%;
 
 }
+
+#sort_contacts_messagex_box {
+    display: flex;
+    align-items: center;
+    height:50px;
+    font-size: 16px;
+}
