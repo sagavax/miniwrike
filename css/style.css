@@ -17,7 +17,45 @@ input[type="date"]{
 
 
 dialog {
+    border-radius: 5px;
     background: #cfecf2;
+}
+
+dialog .dialog_header button  {
+    background-color: inherit;
+    position: absolute;
+    top: 5px;
+    right:5px;
+}
+
+
+.dialog_action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 10px;
+    height:45px;
+}
+
+.dialog_header,  .dialog_footer {
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.dialog_header button {
+    height:40px;
+    width: 40px;
+    color: #666;
+    background: white;
+    border:1px white solid;
+    border-radius: 50%;
+}
+
+.dialog_header button:hover {
+    background: #ddd;
+    outline: 0;
 }
 
 
@@ -91,12 +129,15 @@ input {
     font-size: 15px;
     font-weight: bold;
     padding: 6px;
-    border-radius: 2px;
+    border-radius: 5px;
     height: 45px;
     width: 100%;
     margin-bottom: 5px;
 }
 
+input:focus {
+    border: 2px #666 solid;
+}
 
 input[type="file"] {
     height: 20px;
@@ -1453,41 +1494,6 @@ hr {
     filter: alpha(opacity=0);
 }
 
-dialog .dialog_header button {
-    position: absolute;
-    top: 5px;
-    right:5px;
-}
-
-
-.dialog_action {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin-top: 10px;
-    height:45px;
-}
-
-.dialog_header,  .dialog_footer {
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-}
-
-.dialog_header button {
-    height:40px;
-    width: 40px;
-    color: #666;
-    background: white;
-    border:1px white solid;
-    border-radius: 50%;
-}
-
-.dialog_header button:hover {
-    background: #ddd;
-    outline: 0;
-}
 
 
 .dialog_wrap{

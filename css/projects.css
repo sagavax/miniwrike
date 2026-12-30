@@ -36,7 +36,7 @@
 }
 
 
-#main #projects_grid .project {
+  .project {
     border:1px #d1d1d1 solid;
     padding: 20px 20px 20px 60px;
     background-color: #0B1A27;
@@ -44,6 +44,7 @@
     border-radius: 10px;
     position: relative;
     cursor: pointer;
+    min-height: 250px;
 }
 
 .project button {
@@ -133,7 +134,8 @@
 }
 
 .project_category_status_wrap {
-    margin-top:10px;
+    position: absolute;
+    bottom: 15px;
     display: flex;
     width: 100%;
     flex:1;
@@ -147,4 +149,42 @@
     color:#4ade80;
 	padding: 5px;
     border-radius: 5px;
+}
+
+
+
+@media only screen and (max-width:768px) {
+    #main #projects_grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    #main #projects_grid .project {
+        width: 100%;
+    }
+    #main #projects_grid .project h2 {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .menu {
+        height: 100px;
+    }
+}
+
+@media only screen and (min-width: 1024px) {
+    #projects_grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+}
+
+@media only screen and (min-width: 1111px) {
+    #main #projects_grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+    #main #projects_grid .project {
+        width: 25%;
+    }
 }
