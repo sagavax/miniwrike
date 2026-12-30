@@ -448,7 +448,7 @@ function GetLastestTechnology(projectId){
 				    
 				    var addNewTechButton = document.getElementById('add_new_technology');
 
-		            document.querySelector(".project_technologies").insertBefore(button, addNewTechButton); // Insert new button before the add_new_role button
+		            document.querySelector(".project_technologies .assigned_techs").insertBefore(button, addNewTechButton); // Insert new button before the add_new_role button
 				    //document.querySelector(".project_technologies").appendChild(button); // Append button to the .project_technologies element
 			}	
         }
@@ -471,7 +471,7 @@ function GetLastestRole(projectId){
 
 		            var addNewRoleButton = document.getElementById('add_new_role');
 
-		            document.querySelector(".project_roles").insertBefore(button, addNewRoleButton); // Insert new button before the add_new_role button
+		            document.querySelector(".project_roles .assigned_roles").insertBefore(button, addNewRoleButton); // Insert new button before the add_new_role button
 				    //document.querySelector(".project_roles").appendChild(button); // Append button to the .project_roles element
 				}
         }
