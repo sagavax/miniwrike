@@ -136,8 +136,9 @@
 .project_category_status_wrap {
     position: absolute;
     bottom: 15px;
+    left: 60px;
+    right: 20px;
     display: flex;
-    width: 100%;
     flex:1;
     gap:10px;
 }
